@@ -20,7 +20,7 @@ builder.Services.AddCors(o =>
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddScoped<CdbCalculateService>();
+builder.Services.AddScoped<ICdbCalculateService, CdbCalculateService>();
 
 var app = builder.Build();
 

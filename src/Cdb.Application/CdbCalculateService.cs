@@ -2,7 +2,7 @@ using Cdb.Domain;
 
 namespace Cdb.Application
 {
-    public class CdbCalculateService
+    public class CdbCalculateService : ICdbCalculateService
     {
         public CommandResultResponse<CdbCalculateResult> Calculate(CdbCalculateRequest request)
         {

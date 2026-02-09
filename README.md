@@ -1,6 +1,6 @@
-# Cdb - Cálculo CDB (B3)
+# Cdb - Cálculo CDB (Projeto de Avaliação – Middle e Back Office)
 
-Solução única: Web API .NET 10 (ASP.NET Core), testes xUnit e frontend Angular. Cálculo de CDB com fórmula mensal (juros compostos), IR por faixa de prazo e Result Object Pattern.
+Solução única para o desafio do cálculo do CDB: Web API .NET 10 (ASP.NET Core), testes xUnit e frontend Angular CLI. Um único repositório contém a solução Visual Studio (Cdb.sln) e o projeto Angular (src/Cdb.Web). Cálculo com fórmula mensal (juros compostos), IR por faixa de prazo, SOLID, testes unitários e performance conforme DOD. Recomenda-se o uso da extensão SonarLint na IDE para análise estática.
 
 ## Estrutura
 
@@ -111,6 +111,13 @@ docker compose up --build
 - API direta: http://localhost:5155 (Swagger em /swagger)
 
 Para rodar em segundo plano: `docker compose up -d --build`.
+
+## Conformidade com o desafio
+
+- Tela web: valor monetário positivo, prazo em meses > 1, exibição de resultado bruto e líquido.
+- Web API recebendo os mesmos dados; fórmula VF = VI × [1 + (CDI × TB)] mês a mês; TB = 108%, CDI = 0,9%; tabela de IR conforme enunciado.
+- Cobertura de testes > 90% na camada lógica; princípios SOLID e performance considerados (ver `Docs/RESUMO_RACIOCINIO.md` e `Docs/REVISAO_DESAFIO.md`).
+- **Nota**: a API foi desenvolvida em .NET 10 (ASP.NET Core) em vez de .NET Framework 4.7.2, interpretando “ou superior” como stack moderna.
 
 ## Licença
 

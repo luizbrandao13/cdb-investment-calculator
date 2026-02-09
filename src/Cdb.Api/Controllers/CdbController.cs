@@ -7,9 +7,9 @@ namespace Cdb.Api.Controllers
     [Route("api/v1/[controller]")]
     public class CdbController : ControllerBase
     {
-        private readonly CdbCalculateService _service;
+        private readonly ICdbCalculateService _service;
 
-        public CdbController(CdbCalculateService service)
+        public CdbController(ICdbCalculateService service)
         {
             _service = service;
         }

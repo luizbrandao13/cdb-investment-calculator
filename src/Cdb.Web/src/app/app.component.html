@@ -1,0 +1,53 @@
+<div class="container">
+  <h1>Cálculo CDB</h1>
+  <p class="subtitle">Valor monetário positivo e prazo em meses (maior que 1)</p>
+
+  <form (ngSubmit)="calculate()" class="form">
+    <div class="field">
+      <label for="initialValue">Valor inicial (R$)</label>
+      <input
+        id="initialValue"
+        type="number"
+        min="0.01"
+        step="0.01"
+        [(ngModel)]="initialValue"
+        name="initialValue"
+        placeholder="Ex: 1000"
+        required
+      />
+    </div>
+    <div class="field">
+      <label for="months">Prazo (meses)</label>
+      <input
+        id="months"
+        type="number"
+        min="2"
+        [(ngModel)]="months"
+        name="months"
+        placeholder="Ex: 12"
+        required
+      />
+    </div>
+    <button type="submit" class="btn" [disabled]="loading">
+      {{ loading ? 'Calculando...' : 'Calcular' }}
+    </button>
+  </form>
+
+  @if (errors.length) {
+    <ul class="errors">
+      @for (msg of errors; track msg) {
+        <li>{{ msg }}</li>
+      }
+    </ul>
+  }
+
+  @if (result) {
+    <section class="result">
+      <h2>Resultado</h2>
+      <p><strong>Resultado bruto:</strong> {{ result.grossValue | currency:'BRL' }}</p>
+      <p><strong>Resultado líquido:</strong> {{ result.netValue | currency:'BRL' }}</p>
+      <p><strong>Alíquota IR:</strong> {{ result.taxRate * 100 | number:'1.1-1' }}%</p>
+    </section>
+  }
+</div>
+<router-outlet />

@@ -1,0 +1,31 @@
+.container { max-width: 420px; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+.subtitle { color: #aaa; font-size: 0.9rem; margin-bottom: 1.5rem; }
+.form .field { margin-bottom: 1rem; }
+.form label { display: block; margin-bottom: 0.25rem; color: #ccc; }
+.form input {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #252535;
+  color: #eee;
+}
+.form input:focus { outline: none; border-color: #0af; }
+.btn {
+  width: 100%;
+  padding: 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111;
+  background: #0af;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.errors { color: #f88; margin: 1rem 0; padding-left: 1.25rem; }
+.result { margin-top: 1.5rem; padding: 1rem; background: #252535; border-radius: 8px; }
+.result h2 { font-size: 1rem; margin-bottom: 0.75rem; }
+.result p { margin: 0.35rem 0; }
